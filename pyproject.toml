@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-krea2-trigger-gate"
+description = "Applies a Krea 2 character LoRA only where the picture shows its trigger's person, read from the model's own attention. Two or three characters in one image from the prompt alone: no masks, no boxes, no retraining."
+version = "0.1.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/BenDLH/comfyui-krea2-trigger-gate"
+
+[tool.comfy]
+PublisherId = "bendlh"
+DisplayName = "Krea 2 Trigger Gate"
+Icon = ""
+includes = []
