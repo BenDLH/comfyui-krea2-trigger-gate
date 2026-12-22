@@ -8,6 +8,21 @@ A character LoRA normally changes the whole picture, so strangers start to look 
 character, and two stacked character LoRAs blend into one person. This node reads from the model's
 own attention where the trigger word's person is, at every step, and adds the LoRA's change there.
 
+Two characters among friends. A has black curls, B an auburn bob:
+
+| LoRAs in normal loaders | gated |
+|---|---|
+| ![Four friends on a rooftop. A has turned into a second B, and the woman with pink hair has B's bob](images/two_characters_normal.jpg) | ![The same prompt and seed. A and B are themselves, and so are their friends](images/two_characters_gated.jpg) |
+
+One character, B on the far left, among coworkers:
+
+| LoRA in a normal loader | gated |
+|---|---|
+| ![Five coworkers. The woman in the middle is a second B](images/one_character_normal.jpg) | ![The same prompt and seed. Only the woman on the far left is B](images/one_character_gated.jpg) |
+
+Each pair uses the same prompt and seed, with the other people typed into `others`. These were picked
+because the difference is easy to see. The tables below count every image, including the failures.
+
 ## How it works
 
 1. **Find the person.** From the first step, the image tokens that make up a character attend to
@@ -40,16 +55,20 @@ One photoreal character among other people, 10 prompts x 3 seeds each:
 | B, gated | 26/30 | 0.67 | 3/53 (6%) |
 | B, gated, with `others` | 26/30 | 0.67 | 2/57 (4%) |
 
-Several characters in one image, with `others`:
+Several characters in one image, with `others`. "Everyone is themselves" means that each character's
+face reads as that character and as none of the others:
 
-| | everyone is themselves | faces that read as the wrong character |
+| | everyone is themselves | characters' faces that also read as another character |
 |---|---|---|
-| A + B, LoRAs stacked | 18/24 | 24 |
-| A + B, gated | 21/24 | 3 |
-| three stylised characters, LoRAs stacked | 0/8 | 0 (all three blend into one new face) |
-| three stylised characters, gated | 7/8 | 0 |
+| A + B, LoRAs stacked | 1/24 | 24/48 |
+| A + B, gated | 18/24 | 3/48 |
+| three stylised characters, LoRAs stacked | 0/8 | 0/24 (all three blend into one new face) |
+| three stylised characters, gated | 6/8 | 0/24 |
 
-The `others` phrases in these tests were written by hand. A gated image takes about 25% longer
+The three-character count is a close call: it moves between 5 and 7 of 8 with the choice of reference faces.
+
+The `others` phrases in these tests were written by hand, and the tests ran before the node began
+leaving those phrases alone for the first 4 steps. The pictures at the top are from this version. A gated image takes about 25% longer
 (12.3 s against 9.8 s on an RTX 4090).
 
 ## Install
